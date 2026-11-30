@@ -1,0 +1,13 @@
+﻿Brief to Claude:
+1. i am looking for a full review of this property (LINK TO PROPERTY … ie  https://www.realcommercial.com.au/for-sale/property-41-cook-court-north-lakes-qld-4509-505056208 
+   1. Extract all the legal information you can Find on this property from council documents ,rates, ownership, leases, deeds, trusts, flood maps, recent sales, anything and everything that you can find regarding this property 
+
+
+2. Lease review.
+   1. Review the lease. identify all the pros and cons for the buyer.
+   2.  what would the disadvantages be in this lease for the buyer?
+   3. Identify with the advantages would be in the lease for the buyer of this property with this lease?
+
+
+3. 2nd brief after data scrape
+   1. Put this in a report structure with the links that you have sourced that are relevant to the points that would be of interest to a buyer when purchasing this property

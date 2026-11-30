@@ -1,0 +1,556 @@
+﻿ACTION ITEMS
+Portal
+Ilong/Jan
+* Complete the portal development to replace the current spreadsheet over time.
+* Build the property approval workflow (Admin → Approved → VIP).
+* Import the B Listings into the portal.
+* Implement Excel synchronisation so the spreadsheet can continue populating the portal during the transition.
+* Build separate access levels for:
+   * Admin
+   * Free VIP members
+   * Elite VIP members
+* Build monthly VIP publishing so only the selected properties are visible each month.
+* Restrict the Free VIP portal so members only see the approved monthly property list and cannot access property links.
+* Enable Elite VIP members to access full property information and AI-generated reports.
+Funnels
+Jan
+* Schedule a working session with Ledi to implement the funnels.
+* Finalise the funnel implementation with Ledi.
+Ledi
+* Work with Jan to build:
+   * VIP Funnel
+   * Property Analysis Funnel
+   * Mentoring / Buyer's Agent Funnel
+* Provide the previous pricing structure for review.
+Pricing
+Mish
+* Locate and send the existing pricing structure that was previously developed with Ledi.
+Jan
+* Review the existing pricing structure and recommend any required improvements before implementation.
+VIP Resources
+Ledi
+* Send Jan the latest VIP PDF (current version).
+Jan
+* Update the "For More Information" links so they direct users to the new landing page instead of the payment page.
+AI Reports
+Mish
+* Send Jan the Google Drive folder containing:
+   * Claude prompts
+   * Due diligence report examples
+   * Executive summary examples
+   * Supporting documentation
+   * Training videos
+Ilong
+* Build the automation to generate AI property reports using the Claude prompts and templates.
+Content
+Mish
+* Record updated videos for the landing pages if required.
+* Provide scripts where required for the landing pages.
+Technical Investigation
+Jan
+* Investigate Kartra email deliverability to confirm emails are not being filtered as spam.
+
+
+TRANSCRIPT
+
+
+Hey, Jan.
+Sorry, I didn't see you come in.
+Don't you just love WhatsApp? I mean, it like just cuts to the chase.
+By the way,
+I don't know if I should.
+So I met this guy via LinkedIn, but I thought he was Australian.p
+But he says he's in America, but he says he's interested in commercial property,
+okay? To be honest... Okay, good. To be honest, I said I'd introduce you,
+but to be honest, I don't know. You need to just make sure, because I don't know him, okay?
+But you never know something... You know what? If he pays the price,
+then he comes on. If he's not prepared to pay the price... bye-bye yeah so i i just wanted to give
+you a heads up first so um yeah okay no that's fine i'll send an intro the best way thank you okay
+that'd be cool the best way to check them out is whether they're prepared to put their money where
+their mouth is sure yeah okay yeah all right um so yeah we've been busy um So do you want me to
+share my screen? Oh, absolutely. I'm so excited to see what you've,
+can't wait to see what you've done. I've been talking about and saying Jan's doing his magic in the
+background. Can't wait to see how this is all going to pan out and start working.
+Okay, so let me just explain a few things first. So in terms of the SEO,
+we started... did start working on that a while ago but through the reporting we picked are you
+recording are we recording uh let's just yes yes uh one sec start recording there we go it's cool
+i've started it all right
+so go um with the seo yeah with the report i see you've given us access to the um google business
+profile previously we didn't do that you know the last time we did seo um but i think it's a good
+thing to integrate it with with the website seo okay okay good um and uh we did some reporting and
+we found to you there's probably about 30 places on your website that point to to a um gambling
+site wow
+how does that happen did people come in and and fiddle in the background something it's hacking um
+and um which is why we sent you that list to ask you who we can remove from the list okay yeah yeah
+um so that we can just tighten all that up yeah so we've removed all those links that would That
+would adversely have affected your ranking.
+Okay. So just explain to me what that means in layman's language.
+So when somebody goes and types Revolve commercial, it would go to a gambling site instead of to my
+website. No, no. Otherwise, we would have, you would have, everybody would have noticed it soon.
+Okay. So what does it mean? was certain pages. I don't know what the point of it was.
+That's normally what they try and do is hijack the main site.
+Okay. Yeah. But in this case it was various pages way inside the website that was pointing to that.
+So I don't know what the point of it was. You only pick it up when you do the detailed SEO.
+uh reporting and checks okay yeah so um so we fixed that um and um yeah
+so and we continue the rest of the work there thank you thank you so so with the funnels i've got
+the spreadsheet um
+that's the thanks
+Okay. Can you see the spreadsheet? Yeah. I'm just going to make it bigger.
+All right. I'm not going to go through all the tabs, but, you know, we did the analysis.
+There's a whole lot of tabs here. I'll send this to you. Yeah. And I'll send it to Ledi as well.
+My suggestion is that I have a call with Ledi. Yeah.
+And just go through how to implement this. Okay. Cool.
+Yes, absolutely. Please do. So the ones that I'm going to go through are just the ones here.
+Funnel 1, property analysis offer, funnels 2 and 3. And we'll start with email signature.
+Yeah. So my suggestion here is that,
+you know, in your normal Revolve commercial signature, as well as all the Kartra signatures.
+Yes.
+That we put these links in there, okay? Okay.
+Basically, it's what's termed a power signature, and it gives you the three ways people can work
+with you, engage with you. Okay. So this is like a little ad every time you send an email.
+Okay, well, that's interesting. I'm always interested to do stuff like that.
+um i have been told by ray white that my signature is corrupt at the moment that the links are
+being seen that ray white has picked up that my signature is spam or something corrupt so yes happy
+to change you said that to me and i remember looking and i couldn't see anything No,
+I couldn't see anything either. But that's how I presented. So what I do is every time I send an
+email to them, I just delete the signature completely. And then it goes through. But they're the
+only ones. I think they've got very, very, very strict, I don't know,
+restrictions on emails. So these are the three things,
+right? So even if your email... So what's nice here is even if the email is just sharing value,
+okay? All right.
+Or any email of yours. Yeah. And when we try and send email through Kartra that is more value
+-based rather than asking for something, right? Yes. Yes. I like it. Then you still have this at
+the bottom, okay? Yeah.
+and we can just make sure that it's formatted well and everything so these are the three offers get
+any three ways I can help you in commercial property get any commercial property analyzed before
+you offer and then a link to that where they pay for that all right yeah learn uh to build your own
+commercial property portfolio that's the mentorship thing okay okay book a call or help us find and
+negotiate a property okay yeah they book a call okay so and then you ask are you on our free vip
+hot property list yet if they're not then join here for free okay all right all right i'd have to
+see what it looks like in the email so that so that the the um so that the signature is not too
+heavy yes yeah yeah i i'll find an example of some other marketers that do that and you'll see yeah
+it's quite a normal thing okay okay yeah yep yep yep okay um then okay funnel one vip this
+is the vip list okay yeah so um is a here's the landing page to opt into that okay um and
+then the delivery page so that i'll i'll take clearly through okay okay i'd like to see what you're
+saying in the landing page and the delivery page okay well there's very little text here yeah so
+we're going to have images and stuff okay with yeah so i mean the landing page is written and i
+sent you those samples of steve police's and the other guys so i take it you're going to build it
+out that way yeah well i'm gonna a lady and i will build it together yeah okay okay yep um the
+delivery page and then Here are the nurture emails.
+Okay.
+If there's any video footage that I need to do, because the video footage on the existing one is
+really old and antiquated. So if there's any video footage that is required that I can record to
+support this, just let me know. Give me a script. You know, I believe short and to the point.
+that you can add video to this that will pump it and support it i think on the on the on the
+landing page yeah okay well wherever you think is is best young whatever um whatever you need there
+just let me know and then a different one on the thank you page yeah good
+point so these are all the emails we took the The best stuff from,
+I mean, all of these other tabs here,
+we took the best from what you already have. Okay. Yeah. In terms of copy and then add it.
+Okay.
+And then we try and do some upsells as well.
+So this is all in the, so these are just in the emails. Correct.
+Yeah. Okay. So that's that one.
+The property analysis landing page.
+Okay. So property analysis is basically once they've chosen a property on VIP,
+then we do the analysis via AI. So this would be pretty much automated.
+Yeah. But in the beginning, until we've completed that,
+you're going to do this manually, right?
+Okay. Yeah. Well, I mean, we want to launch this like within this week, right? Yeah.
+Yeah. So how long would it take to automate this?
+You mean the analysis? Yeah. Well, we're going to talk about that just now.
+Okay. Go through that section. Okay? Yeah. All right.
+So this would be the landing page for them to pay for the property analysis. Okay.
+So this is once they've been through a couple of nurtures and they've been warmed up,
+then eventually they get to pay for it. So they go through a whole journey first before they get
+here. Yeah. Or they see your email, power email, and they say, hey, no, I want to do a...
+Maybe Mish can do this analysis for me. When they click on that, they'll come to this landing page.
+Okay. Okay.
+So we need to chat about the pricing.
+Okay.
+So you could have a single analysis,
+a three-pack or whatever pack you want.
+Elite VIP member.
+What was it called? VIP and Elite VIP, right? Yeah. The VIP was the free membership.
+The Elite is the paid.
+So the Elite VIP, they should pay, I think, an upfront fee. I can't remember.
+It was about $1,500 or $1,300 or something. And any properties that they want information on
+there, we sent to them.
+I thought Elite is like $40 or $50 a month.
+Well, then what's the highest one
+out of the VIP list?
+Remember we spoke about coming in at very low entry, like the $1 sort of deal,
+and then going to giving them the option of...
+of a paid membership or a full paid membership and adding that value in and all of that at the same
+time um i don't know from a marketing point of view how it's best to do this whether it's best to
+do it in small increments and try and get them in in little bites little bites little bites i mean
+there's the The trend that I'm seeing is that you add loads and loads of value up front.
+You chuck lots of value in up front. That creates the desirability. And then you just give them
+three options or something. You know,
+cheap, middle, expensive.
+But we're offering different packages, aren't we? We're looking at the VIP as one package.
+And then we're looking at education and mentoring as the second package yeah um so so the education
+and mentoring is your high ticket thing okay yeah but but i did say when we talked about the entry
+level is we can do it a test facebook ads campaign where you have a
+a small fee for people coming in but i was thinking of using the education for that where you give
+them the course for free but the mentoring is the upsell okay okay all right so how can we do
+advertising in such a way that that they actually pay for the advert that's where like the course
+would be seven dollars seven dollars okay yeah all right okay yeah But here we're talking about the
+VIP list. Now you can do a test to say, hey, join our VIP list for $7.
+We could do a test like that as well.
+But that would be a special offer. So you would have your normal standard price would be,
+say, $49 a month or whatever you decide it should be.
+Yeah. Yeah. Well, I did that whole pricing structure with Ledi about a year ago,
+and I think we just leave it at that. Where is that?
+Ledi had it. I did it with Ledi some time ago.
+Where it is? Good question.
+Ask her for it when you speak to her. Okay. Because it is a progressive. pricing structure all
+right so i will then come back about these pricing until we've got i've got that from lady right
+yeah yeah and give me your feedback on that as well because like i said i did that about a year or
+so ago okay so i'm open to your feedback all right so so so basically this is a landing page when
+when there's when you want to upsell them to pay for property analysis they're going to come here
+and then pay for that and we decide that pricing based on this progressive pricing structure okay
+and again if you need a video here then let's put a video in video and script yeah and
+i think what in the video and the script must be around the pas so um the pas uh mechanism method
+of um uh what's it again um pain agitate solution oh well
+in all the videos yeah yeah okay all
+right and then um the
+the funnels two and three which would send them towards mentorship or buyer's agent okay yeah um so
+this would be landing page to get them into this funnel.
+um if they aren't already in in a funnel in the previous one okay yes um and then there here's a
+series of emails to send to them so email or or social media or uh just a series to you know engage
+them yeah and i think we should have a video here as well this is definitely this should be your
+strong video
+showcasing
+outcomes success success yeah okay
+and again with the same pas yeah yeah
+um and i take it all of these landing pages and everything are ultimately going to steer here
+ultimately so even once you've been through your nurture sequence and all the others they they
+ultimately going to steer to this is that right correct yes the other one with a vip funnel in that
+would um point to this okay yeah you remember that link that i sent you of that guy that was what
+was he selling he was selling the video heads um and his landing page went on and on and on it must
+be like 60 pages of of landing page and it was you know and he had the the A bit of stuff was
+repeated, but it was click here and why you need to buy this and if you need it and,
+you know, the solution. So he kept on coming up with the pain in the solution, the pain in the
+solution, the pain that agitates the solution ongoing.
+And his landing page just was forever.
+That's normally when you're sending cold traffic to it. Okay. Yes,
+it was cold traffic. yeah so so this wouldn't be like that it would be more of a professional feel
+okay okay good um but when we're doing uh cold traffic like you know the the seven dollar um offer
+yeah we would then need a landing page like that for that okay all right yeah booking
+confirmation reminder Then a no-show after
+the call.
+Great. This is what we really need. Yeah. So all of this is automated?
+Yeah. And what's it automated on? Through Katra? Yes,
+it'll be Katra. Or through Katra? Yeah. Okay. Do you have anyone on your team that knows Monday
+.com? No. Well, yeah, yeah, actually, we used to use it some years ago.
+Yeah? What are you using now? We use Go High Level.
+Oh, that seemed to be quite, as a CRM. Yeah.
+Because we're on monday.com, and there's a lot of automation that we qualify for,
+but I don't have the time to learn how to do all these things, you know?
+Well, let's rather take it from the point of view of what needs to be automated. Yeah.
+And do that. And if it needs to be in monday.com, we can do that. Okay. Okay.
+Well, it's something else to look at going forward because there's a lot of this stuff that we
+would do through monday.com that should be automated. What would you do of this in Monday that you
+can't do in Kartra? Well, the problem with Kartra is that it often goes into the junk mail.
+We're on monday.com. It's just through ordinary email.
+So Kartra is, Kartra is labeled as a spam, spam mail,
+as opposed to just ordinary email.
+None of yours emails to me from Kartra has ever come,
+gone into spam. Oh, really? Yeah. Okay. That's good. If I saw that,
+I would have said to you, we're going to change.
+Okay. I just thought because it's a, you know, because it's like MailChimp or one of those bulk
+email platforms that often, I guess.
+Yeah, it is. It is. But,
+okay,
+I have to investigate that, Mish. Yeah. But there's no point. There's either you've got to come off
+it completely and do something different. No, no, no, no. Let's just do what we're doing.
+I don't want to change the direction of the bus while it's moving in the right direction. Done that
+too often and it's a painful experience. Exactly, yeah. Okay.
+But I'll find a way where we can monitor that, the deliverability.
+Okay. Yeah. That would be good. All right. So I must make a note here.
+Those are the three funnels. Okay. Okay. Good.
+So now if we get back to.
+So here we need to talk about what this portal exactly needs to do.
+Okay.
+Because when we started, I had a misunderstanding.
+And, you know, we started with a VIP pics and we were going to scrape the internet for you for
+listings, right? Yeah.
+Massive job. That could take you forever. And then you showed me this magic thing that you've got.
+Yeah.
+And we've uploaded that here. Okay. Approved listings.
+I think there's 3,050 of them. Yeah. All right. So all of those are in here now.
+All right.
+Okay. And we've tried to mimic your spreadsheet as much as we can.
+yeah got the code it's got the date which we got from here yeah from our dates yeah that's the date
+um so you can we can also search by date range we can search by status we can search by suburb and
+by and you can call up a code all right okay so what are you using this for
+Because this is our back end. We can't send this to clients because we're updating this on a daily
+basis. This is purely what we use as internal.
+This spreadsheet is our internal worksheet.
+You know, if we put it out there in the market, all our competitors could jump on here and they
+don't have to do a search. We'd be doing a search for them. This is the approval process.
+So my thinking is that you would create them in here.
+Create what? So instead of using a spreadsheet, you would enter them in here.
+Yeah. Okay. And then? And then you would select the status and say,
+that's the workflow I need to work with you now.
+So the whole idea is you enter them into the portal,
+but this is not visible to everybody, it's only visible to admin,
+right? And then you approve it to go to the VIP,
+right? Then it gets into the VIP section,
+and it's only the VIP section that...
+subscribers can see okay okay all right
+but what I what I don't fully understand and is that you said that you only send a selection of the
+VIPs every month
+sorry so that again what you don't understand is I think the other day is you you don't send the
+whole VIP list you only send like 10 or 20 a month or something yes yes yes yeah So,
+which means that over here,
+we would say, you know,
+approve for VIP for which month, okay?
+Okay, well, if it's current, then we just go approve for VIP. Okay,
+right. So, we would just go through and select 20 of those procties and say that they're approved,
+basically. Okay, and then...
+Let me just ask you something with regards while you're on here. If you go back to my list, my
+spreadsheet.
+Yeah. See at the bottom you've got the B listing from 500 to one more in the tabs.
+Yeah. Have you included that?
+I don't know.
+Okay. Because sometimes, I mean, I'm trying to move away from the sub one millions, but we do have
+a couple of clients on the one millions. Oh, I see there's different ones here.
+okay they're different categories um some of them are old categories so the coo is vic there's isim
+he's made his own little category in there there's the d's 100 to 500 i don't even look at those um
+there's i've just left those those are historic so don't worry about the other tabs it's only the
+first two tab the a and the b listing so the a double and the b double okay um
+so only these two be interested yeah so let me see b12 we probably we might not have imported the b
+yeah but that's easy um i'm
+just wondering young um because um how are we going to add properties into this portal i've got
+i've got I've got older people that are very reluctant to change,
+who don't really want to change.
+Tanya, for instance, she's pushing back on it and saying,
+you know, why should we change? So, is there,
+I mean, if we just carried on putting on the Excel spreadsheet, can the Excel spreadsheet populate
+this automatically, update it? Yeah. yeah it can so that so that we carry on using this and instead
+of stop and change we slowly merge over you you you're still gonna i mean you're still gonna i i
+wouldn't let you i i don't think you should change overnight anyway because because the other thing
+still needs to be tested um But at some point, it's going to make a lot more sense.
+And this is going to be more secure as well. Okay. Okay.
+Yeah.
+There'll be a button where you can capture stuff. Okay.
+All right. Okay. Well.
+But now when you say approve. All right. So when we approve.
+It's going to approve for that month, right?
+Yeah.
+So in other words, like now we've got to start the July VIP list. So I know that my guys,
+they know what properties they put in the June VIP list. And under my spreadsheet,
+as we add properties in, we just tag them as VIP.
+they just put them in to vip so i don't have to say anything they're just taking the property
+straight out here and they're putting them in vip because they tagged as vip in my drop down yeah
+and i've approved them by virtue of the fact that i've put a yellow band on it which means that the
+yellow ones are ones that i've read that i've looked at and i've approved i've said yep good
+property go so
+the ones that are on yellow okay yeah so if you scroll up go right up to the top see those Those
+ones at the top, if I've approved them, then I just drop them into yellow,
+like that. That means that I've approved it. And if you have a look at the top there,
+you'll see my cursor. It says Mish is approved.
+Okay.
+Why are these blank? We haven't filled them in yet. They're future.
+So we fill in from the top down. So the numbers are... Work back to front.
+So it's 83199, 3198, 3197, 654.
+So in other words, what I'm going to do is I'm going to take these and I'm going to say seven rows
+above and I just share the numbers. There we go.
+Okay. Yeah. So I'll just add to the list and then we just carry on and everything else is in there.
+And then how do you send these? We select them. So, for instance,
+if it's that Sumner Park one at the top there, you'll see my cursor there. I'll just have a look at
+it. Oh, gee, nice property. Okay. And then we send them to the client via WhatsApp or email just
+with the, hey, we found this really nice property. Give us your feedback. It's going to auction on
+this date. These are the pros and cons. if you're interested we can do further research on it so
+you only send them one i thought you don't you send a list of 10 or 20. no no we send one at a time
+directly to clients if we're sourcing four clients we'll send one property at a time because if you
+send them a whole lot of properties it's a little bit like kids in a candy store they don't know
+which one to go for so so As the buyer's agent, it's my job to send them one property and to
+substantiate why I'm sending them this property. And I'm saying to them, I'm sending you this
+property because it ticks all your boxes. It's stable. It's in a no flood zone.
+It's a 6% yield or a 5.5% yield, whatever it is. And it's industrial.
+It's exactly what you were looking for. Have a look at this property and tell me what you think.
+We'd like to move forward on it. Okay, but that's when you're the buyer's agent,
+right? Yes, yes. I'm talking about the VIP list. Oh, on the VIP list?
+No, that's different. So on the VIP list, they can select three properties.
+So the free VIP list, they see the whole list. Okay, but there are no links.
+There are no links to that. It's just a VIP list that says...
+these properties are selling this is what they look for this is the price this is the yield these
+are the states yeah um and if somebody says oh i'm interested in property 3198 then they would send
+us an email and we'd say okay um and then we would try and sell them into the vip list uh and we'd
+say are you on the elite list are you a paid member if not jump onto the paid membership and we'll
+send you the reports but that's all being done verbally so the whole purpose of what you're doing
+is automating it yeah okay well that's that's the process i'm trying to um figure out with you now
+okay okay good all right so we're getting all right so so we got a list somewhere of all the vips
+yes free and elite right yes so we're gonna we we want it we want it advertise the free vip list we
+want to send that out and promote it and advertise it and then the upsell is if there are any
+properties on here that that pique your interest click here and get the report and when they click
+here they go to get the report and ah we need to pay for it or we need to buy a subscription so
+that's what we currently have at the moment all right so all right so let's
+So if a guy, let's say a person is on the free list.
+Yeah. He's going to get a login here and every month when there's a new list,
+we're going to send him a reminder and say, hey, go and check. You can access your free list for
+July. Okay. Yes. Yeah. So he's going to come here and he's only going to see 10 or 20 properties,
+all right? Correct. For July. Yes. All right. Okay. Yeah. All right.
+And he doesn't see a link to the listing.
+Is that right? No. Correct. So somewhere here there's a...
+So he's not going to view listing on real commercial. So he's not going to be able to do that.
+No. okay is he going to have all this other information no
+um
+no no okay so he's going to be restricted only to certain information yeah so he's going to be
+restricted to our current vip list whatever's on our current vip list is what he what he gets to
+see so
+Everything that we've got at the moment, you're just duplicating it, but you're putting it into
+your system, right? Yeah.
+So our current VIP list, he would get a,
+in fact, I think he gets a PDF of that. And then he reaches out to us and says,
+hey, I'm interested in property A3155. Can you send me more information?
+Have you got a PDF of the last one you sent?
+Please give that to me. Okay, hold on. And that's for the free one,
+right?
+Yeah. Okay.
+I'm just going to grab some more water.
+Okay.
+I'll send you a link to all the Excel,
+Excel, PDFs.
+I wonder what the hell they've done with PDFs. I'm going to send you a
+list to what the PDF looks like. Okay. it hasn't changed in years but um they
+haven't updated it since i think lady has actually look
+this is the older one young but i'm going to send it to you anyway because um all right i'll ask
+lady for let me just ask lady for a link to the pdf um all
+right so that is the the free one all right yeah Now, the elite VIP,
+what do they get there?
+Okay. Please send link to,
+hold on, give me one second. Please send link to PBF VIP and advise.
+No.
+Sorry, Jan, I just want to do this quickly while I've got it because they save.
+things in places if they shouldn't be saving things in.
+So when I catch it, I've got to just fix it.
+Done.
+Link.
+Okay. Sorry. Back with you. Okay. I put that on auto-emission so that everybody's got access to
+it. You're in there. Okay. So what does the PDF look like? It looks like this.
+We've made a couple of changes to just the links in it. Do you want me to drop it into WhatsApp or?
+I
+see it.
+There. Just pick on any of those. 2024. Go to 2024 rather.
+Go to June.
+There we go. Okay.
+So those little links in between the blue where you see the blue writing on the gray background,
+yes, we've changed that.
+And I can't tell you what the latest one is or can I? Yeah, it just says for more information,
+click here.
+All right. And it takes you directly to, yes, to the website. But, hang on,
+for more information, click here. No, it takes you to a payment page,
+which is wrong. It needs to take you to a landing page. You're on the old one.
+So, the new one takes you to a payment page. Okay.
+So, it needs to, that little line in the middle needs to take you to the landing page.
+Yeah, okay.
+okay all right so so uh okay well let's stay with let's stay with us before we go to the vip list
+just make a note of what i'm telling you so that in your vip you you're basically doing exactly the
+same thing
+that it's taking you to the landing page yeah to and and what are we selling on the landing page
+over here we're selling click on a property and you know if you want more information so it says
+here for more information click here on ours so
+on our current one it says for more information click here so it should take you to the landing
+page of the VIP if you want more information on any of these properties Once you get to that
+landing page, it should explain to you that you can have access to any of these properties at a
+price of or select three to the value of and that's where all the deals come in.
+Okay, so that's that landing page that we described previously to get information and to get the
+pricing. I'm going to discuss that with Lady, okay? Yes, yes.
+Then, okay, that explains that. Now, what do they get if they're VIP members?
+So this is VIP. What do they get if they're elite? Elite VIP. You see,
+you're already getting confused, which worries me, because if there are too many offers,
+if you're getting confused, are they going to get confused?
+Unless we run it systematically that you've got free, VIP free,
+ask for information at a cost. If you want more and you're liking this, go to Elite where you get
+it every single month for X fee. Okay. What information do they get on the Elite?
+They would get all the properties and their links.
+However, if they want reports, they need to click here, which tells us that they want to report.
+And then your automated system should automatically generate that report. Okay.
+And it's the report that you did via Claude. Yeah, this one. All
+these details. No, more. It's got to be more. How far does this go down?
+what, 10-year paydown projection. No, it's got to be the one
+that we get clawed to generate, which is it's a due diligence analysis on the property.
+Let's just, I haven't actually seen this. Premium industrial growth logistics, substantial view
+listing on real commercial AI analysis. uh composite score quality tenant government um benchmark
+exceptional cash welcome logistics so this is telling you about the area um at seven percent this
+is price to sell move quickly conditions tenant government whale environment so if you click on
+that whale and auction structure does that click anywhere in the middle 82 yes there
+Down. Number two. No. On any of those, do those click into anything? No. So why has it got a
+question mark?
+We've got that. The vendor. Questions to ask the vendor, in other words.
+Yeah. Yes. Okay. Okay. Upload lease agreement. Have we got a lease agreement?
+I don't think so. That's why. No, we can't put a lease agreement in there because you'll only get a
+lease agreement once you've made an offer and you go to contract.
+So you're going to have to change that. The supporting documents you can put in there, Claude can
+do, which are... Okay, give that to me. Hold on,
+that's going to be... Let me just see.
+Okay, here.
+brief to claude all right i've got a little um you're gonna have to get your guys just to read
+through this so this is how to brief claude oh is that the prompt yes okay do you wanna okay what
+i'm gonna do email that or what's that what i'm going to do is i'm going to give you a link to my
+whole folder which has got the brief and the prompt to claude which has got a copy of what the due
+diligence report looks like from claude okay so there's two things there's a due diligence report
+what it looks like and um briefing to claude to do the report these
+two here and there's a dd training video on how to ask claude okay
+All right. So I'm just going to send you this entire link. Okay. And where do you want me to put
+it? You can WhatsApp it to me if it's easiest.
+Directly to you. Okay.
+Brief.
+Brief it to Claude for number one, ED report.
+And number two,
+So there are two things in there.
+Due diligence report and briefing,
+briefing. What was the other one?
+Just give me a second. I just want to see where we did this one property to Guy.
+Commercial street commercial.
+Sorry, Jan. Link to drive, yeah. Just want to make sure that I'm giving you the right IM,
+IM, review of Ashmore,
+nope, rent increase, rent increase, comparative sales,
+ATPs, numbers,
+report,
+executive summary.
+Now, I've not read the executive summary versus
+And this is a different one, commercial rent increase, commercial rent increase, comparative sales.
+Make a copy.
+I'm going to have to just fix this and move it because the
+locations. So this will be the same report that ordinary members will get once they've paid,
+right? Yeah, it would be, so you want to give them a full report of the numbers that you've done
+there, as well as this.
+So there's the due diligence report, there's the numbers report, and there's the executive summary
+that we're putting in. Okay, I'm just going to cancel this for now.
+I'll do one for this property in Claude.
+Okay.
+For you. But anyway, I've given you the link to Claude in the meantime.
+I haven't got a link here.
+You should have. Hold on. Brief to Claude. Okay. No, I haven't.
+I haven't done it yet.
+Multitasking.
+So, I've put in the number one is due diligence. Number two is executive summary.
+And number three is the numbers. Now, the numbers is the one that you've already done. Yeah.
+The numbers of that. The due diligence report is what they're going to need for that area.
+There's a brief to Claude in there, the prompt, what to ask Claude
+to go and look for.
+And then there's the videos that if they're not too sure,
+then just go through those videos. They're short. Okay. All right. The top one is DD research on
+the property, what to ask Claude. briefing claude to do report and yeah okay all right great
+okay so um all right all
+right i think we've got quite a lot to get on with yes um so i'll contact leddy and make a time
+with her okay so we can get that those funnels working so long um and i stop this what
+happened to you now close the window okay yeah all right all right okay so that's a start um uh
+what else did i want to ask you about can't remember if
+i think of it i'll reach out okay but i think that's a good start on the funnel yeah all right
+thanks mish all right thank you cheers
+
+
+here are google drives Mish shared re revolve portal
+reports to free vip members:
+https://drive.google.com/drive/folders/1aNzu8kKD_uCDEhRRs-aKnYZekJgxvrA_
+Claude folder with info & clade prompt:
+https://drive.google.com/drive/u/1/folders/1-UALqI2VKmy5RoovUzL1oVm87gYrWn9J
+
+latest VIP reports
+2026: https://drive.google.com/drive/folders/1fkcdDkDDpbXs9Wpoe1VRmoPAqrCnGcOA?usp=drive_link

@@ -1,0 +1,30 @@
+### Action Items
+
+- [ ]  ilong to remove the black element from the property listing view and spread all information across the display to mirror the spreadsheet layout
+- [ ]  ilong to ensure the code field is included in the display. So we need the CODE field from the spreadsheet to imported to the supabse so that the app can display it
+- [ ]  ilong to add the client name as an empty, editable field (defaulting to empty or a placeholder like "James C")
+- [ ]  ilong to show comments and other info in the drill-down view and allow them to be entered
+- [ ]  ilong to include date also in the property listing view
+- [ ]  ilong to send login details to Jan
+
+### Project Overview
+
+- The meeting was a review of the **Revolve commercial** property dashboard
+- Properties (~3,000) were imported from a spreadsheet into **Supabase**, and the app reads data directly from Supabase
+- Currently, property listings only display an address with no name
+
+### UI / Display Feedback
+
+- Jan requested the black element be removed from the property view
+- The layout should be redesigned to **spread all available information across the screen**, similar to how the spreadsheet presents data
+- The following fields were reviewed for inclusion in the main view:
+    - **Code** (flagged as important)
+    - **Address**
+    - **Statuses** (already present)
+    - **Price** and **net income** (already present)
+    - **Link to webpage**
+    - **Client name** (editable empty field)
+- **MD and TS** fields were noted as unclear in purpose; the **link to the IM** was considered important but suggested for the drill-down view rather than the main listing
+- **Comments and other info** should be visible and editable in the **drill-down view**
+
+### Other properties that doesn't have name e.g Logan Village, QLD We can get such name from the address like e.g 14-laurel-street-toowoomba-city-qld-4350 , we can extract the name from the address to be Toowoomba City, QLD

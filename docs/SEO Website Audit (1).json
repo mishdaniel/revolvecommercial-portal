@@ -1,0 +1,433 @@
+{
+  "name": "SEO Website Audit",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Audit Your Website",
+        "formDescription": "Fill this form up to Audit your Website",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Website",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldName": "MaxPage",
+              "fieldType": "hiddenField",
+              "fieldValue": "100"
+            }
+          ]
+        },
+        "options": {
+          "path": "cd06e51e-5f54-45ae-9f83-dfa0198d9842"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        128,
+        96
+      ],
+      "id": "b08ee1bf-5a8c-4780-93b7-4f9b1267f789",
+      "name": "On form submission",
+      "webhookId": "cd06e51e-5f54-45ae-9f83-dfa0198d9842"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/on_page/task_post",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=[\n  {\n    \"target\": \"{{ $json.Website }}\",\n    \"max_crawl_pages\": {{ $json.MaxPage }},\n    \"max_crawl_depth\": 10,\n    \"tag\": \"Audit\",\n    \"pingback_url\": \"https://apps.rexopes.com/webhook/v2/seo-audit?id=$id&tag=$tag&email={{ $json.Email }}\"\n  }\n]",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        528,
+        96
+      ],
+      "id": "6c7881f5-7df3-4ad2-b8ce-2c433c787905",
+      "name": "Crawler Request for DataForSEO",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "9UuwilxL8q5Ujm5U",
+          "name": "my_API"
+        },
+        "httpHeaderAuth": {
+          "id": "AKtquf7nFGhJ0ybY",
+          "name": "DataForSEO"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "v2/seo-audit",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        128,
+        400
+      ],
+      "id": "f43fff73-67e8-458f-a62c-f75c48554256",
+      "name": "Webhook",
+      "webhookId": "56acd929-5596-4aa9-98d2-04993a694268"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.query.tag }}",
+                    "rightValue": "Audit",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6a5ba518-df63-411c-80a9-67ad4a2c076f"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audit"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        288,
+        400
+      ],
+      "id": "7e2b20ab-e9a7-4a32-826b-27313b063243",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.dataforseo.com/v3/on_page/pages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=[\n  {\n    \"id\": \"{{ $('Webhook').first().json.query.id }}\",\n    \"limit\": 100\n  }\n]",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        448,
+        400
+      ],
+      "id": "a4cc9945-ad9c-4fef-965d-af4611475e3a",
+      "name": "Post Request Pages - DataForSEO",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "AKtquf7nFGhJ0ybY",
+          "name": "DataForSEO"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "htmlInput": "={{ $json.html }}"
+      },
+      "id": "9f2afcf9-4be0-43a8-a6b9-6344b7b69b0e",
+      "name": "HTML to PDF",
+      "type": "@custom-js/n8n-nodes-pdf-toolkit.html2Pdf",
+      "position": [
+        464,
+        608
+      ],
+      "notesInFlow": false,
+      "typeVersion": 1,
+      "credentials": {
+        "customJsApi": {
+          "id": "2ZXJNPvBDtlsvx7L",
+          "name": "CustomJS account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.query.email }}",
+        "subject": "Your website audit is ready",
+        "emailType": "text",
+        "message": "=Hey there,\n\nYour SEO audit just finished running.\n\nI've attached the full report as a PDF. It covers everything from technical issues to performance bottlenecks and shows you exactly what's holding your site back in search rankings.\n\nThe report also includes step-by-step fixes for each issue we found, so you know exactly what to tackle first.\n\nLet me know if you have any questions after reviewing it.\n\nBest,\nBen",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        608
+      ],
+      "id": "d2939ba5-705a-4061-b239-171807f4a45c",
+      "name": "Send a message",
+      "webhookId": "9cd16829-f227-45e3-b6ac-8bd789ec5ab9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rlyLAJKcbjNkudGG",
+          "name": "AUDIT-EMAIl"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "### Audit Form\nYou can use Custom Form.",
+        "height": 288,
+        "width": 880
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "26113163-d0b3-4079-9e57-6f122a5cff0c",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d6c6a23a-d2a1-40b1-b886-e5145df8e59c",
+              "name": "Website",
+              "value": "={{ $json.Website }}",
+              "type": "string"
+            },
+            {
+              "id": "bb3d3350-2e8c-4076-95d4-63ce38fe2595",
+              "name": "Email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "a67515b7-1080-4cd3-88b8-d25688b7b03f",
+              "name": "MaxPage",
+              "value": "={{ $json.MaxPage }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        96
+      ],
+      "id": "32c4101d-9f3f-482f-a660-d4a743461a63",
+      "name": "Set Params"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0350bb19-7567-4749-854f-7221815d49e7",
+              "name": "allPages",
+              "value": "={{ $json.tasks[0].result[0].items }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        608,
+        400
+      ],
+      "id": "0e502674-479e-4378-9373-d26a45f484ef",
+      "name": "Set Pages Array"
+    },
+    {
+      "parameters": {
+        "jsCode": "// =================================================================\n// n8n SEO AUDIT AGGREGATION ENGINE - Complete Working Version\n// =================================================================\n\n// --- STEP 1: GET THE DATA ---\n// Handle both raw DataForSEO response OR pre-extracted allPages array\nlet allPages = [];\n\ntry {\n  // Try to get from DataForSEO raw response first\n  if ($input.first().json.tasks && $input.first().json.tasks[0]?.result?.[0]?.items) {\n    allPages = $input.first().json.tasks[0].result[0].items;\n  }\n  // Otherwise try the allPages property\n  else if ($input.first().json.allPages) {\n    allPages = $input.first().json.allPages;\n  }\n  // Or if it's directly the result array\n  else if ($input.first().json.result?.[0]?.items) {\n    allPages = $input.first().json.result[0].items;\n  }\n  // Or if input is already an array of pages\n  else if (Array.isArray($input.first().json)) {\n    allPages = $input.first().json;\n  }\n} catch (error) {\n  console.error('Error accessing page data:', error);\n  allPages = [];\n}\n\n// --- STEP 2: INITIALIZE REPORT STRUCTURE ---\nconst reportData = {\n  summary: {\n    totalPages: 0,\n    avgHealthScore: 0,\n    criticalIssuesCount: 0,\n    warningIssuesCount: 0,\n    optimizedPagesCount: 0,\n    avgLoadTime: 0,\n    percentages: {\n      critical: 0,\n      warning: 0,\n      optimized: 0,\n      cwvPass: 0\n    }\n  },\n  issues: {\n    critical: {},\n    warning: {}\n  },\n  performance: {\n    coreWebVitals: {\n      lcp: { good: 0, needsImprovement: 0, poor: 0 },\n      fid: { good: 0, needsImprovement: 0, poor: 0 },\n      cls: { good: 0, needsImprovement: 0, poor: 0 }\n    },\n    loadTimeDistribution: {\n      'under_1s': 0,\n      '1_to_2s': 0,\n      '2_to_3s': 0,\n      '3_to_4s': 0,\n      'over_4s': 0\n    },\n    avgLoadTime: 0,\n    medianLoadTime: 0,\n    slowestPages: []\n  },\n  content: {\n    meta: {\n      titles: { optimized: 0, tooShort: 0, tooLong: 0, missing: 0 },\n      descriptions: { optimized: 0, tooShort: 0, tooLong: 0, missing: 0 },\n      h1s: { correct: 0, multiple: 0, missing: 0 }\n    },\n    byPageType: {}\n  },\n  links: {\n    distribution: {\n      orphan: 0,\n      low: 0,\n      good: 0,\n      high: 0\n    },\n    orphanUrls: [],\n    depth: {\n      '0_1': 0,\n      '2_3': 0,\n      '4_5': 0,\n      '6_plus': 0\n    }\n  },\n  actionPlan: []\n};\n\n// --- HELPER FUNCTIONS ---\nfunction getPageType(url) {\n  if (!url) return 'other';\n  const lowerUrl = url.toLowerCase();\n  \n  if (lowerUrl === '/' || lowerUrl.endsWith('.com/') || lowerUrl.endsWith('.com')) {\n    return 'homepage';\n  }\n  if (lowerUrl.includes('/product/') || lowerUrl.includes('/p/')) {\n    return 'product';\n  }\n  if (lowerUrl.includes('/category/') || lowerUrl.includes('/c/')) {\n    return 'category';\n  }\n  if (lowerUrl.includes('/blog/') || lowerUrl.includes('/article/') || lowerUrl.includes('/post/')) {\n    return 'blog';\n  }\n  if (lowerUrl.includes('/location/') || lowerUrl.includes('/store/')) {\n    return 'location';\n  }\n  \n  return 'other';\n}\n\nfunction trackIssue(issueType, priority, url) {\n  const targetObj = priority === 'critical' ? reportData.issues.critical : reportData.issues.warning;\n  \n  if (!targetObj[issueType]) {\n    targetObj[issueType] = {\n      name: issueType,\n      urls: [],\n      count: 0,\n      priority: priority\n    };\n  }\n  \n  targetObj[issueType].urls.push(url);\n  targetObj[issueType].count++;\n}\n\n// --- STEP 3: TRACKING SETS AND ACCUMULATORS ---\nconst criticalPages = new Set();\nconst warningPages = new Set();\nconst loadTimes = [];\nlet healthScoreSum = 0;\nlet loadTimeSum = 0;\nlet cwvPassCount = 0;\n\n// --- STEP 4: MAIN LOOP - PROCESS EACH PAGE ---\nreportData.summary.totalPages = allPages.length;\n\nfor (const page of allPages) {\n  if (!page || typeof page !== 'object') continue;\n  \n  const url = page.url || 'unknown';\n  const checks = page.checks || {};\n  const meta = page.meta || {};\n  const pageTiming = page.page_timing || {};\n  const content = page.content || {};\n  \n  let pageHasCritical = false;\n  let pageHasWarning = false;\n  \n  // ========================================\n  // A. AGGREGATE HEALTH SCORE\n  // ========================================\n  const score = page.onpage_score || 0;\n  healthScoreSum += score;\n  \n  // ========================================\n  // B. CHECK FOR CRITICAL ISSUES\n  // ========================================\n  \n  // Missing meta description\n  if (checks.no_description || !meta.description) {\n    trackIssue('Missing Meta Description', 'critical', url);\n    criticalPages.add(url);\n    pageHasCritical = true;\n  }\n  \n  // Missing or bad title\n  if (checks.no_title || !meta.title) {\n    trackIssue('Missing Title Tag', 'critical', url);\n    criticalPages.add(url);\n    pageHasCritical = true;\n  }\n  \n  // Missing H1\n  if (checks.no_h1_tag) {\n    trackIssue('Missing H1 Tag', 'critical', url);\n    criticalPages.add(url);\n    pageHasCritical = true;\n  }\n  \n  // Broken page\n  if (checks.is_broken || checks.is_4xx_code || checks.is_5xx_code) {\n    trackIssue('Broken Page (4xx/5xx)', 'critical', url);\n    criticalPages.add(url);\n    pageHasCritical = true;\n  }\n  \n  // Core Web Vitals failure\n  const lcp = pageTiming.largest_contentful_paint || 0;\n  const fid = pageTiming.first_input_delay || 0;\n  const cls = pageTiming.cumulative_layout_shift || 0;\n  \n  const cwvFailed = lcp > 2500 || fid > 100 || cls > 0.1;\n  if (cwvFailed) {\n    trackIssue('Core Web Vitals Failing', 'critical', url);\n    criticalPages.add(url);\n    pageHasCritical = true;\n  } else {\n    cwvPassCount++;\n  }\n  \n  // ========================================\n  // C. CHECK FOR WARNINGS\n  // ========================================\n  \n  // Title too short\n  if (meta.title_length > 0 && meta.title_length < 30) {\n    trackIssue('Title Too Short (<30 chars)', 'warning', url);\n    warningPages.add(url);\n    pageHasWarning = true;\n  }\n  \n  // Title too long\n  if (meta.title_length > 60) {\n    trackIssue('Title Too Long (>60 chars)', 'warning', url);\n    warningPages.add(url);\n    pageHasWarning = true;\n  }\n  \n  // Description too short\n  if (meta.description_length > 0 && meta.description_length < 100) {\n    trackIssue('Description Too Short (<100 chars)', 'warning', url);\n    warningPages.add(url);\n    pageHasWarning = true;\n  }\n  \n  // Missing image alt\n  if (checks.no_image_alt) {\n    trackIssue('Missing Image Alt Text', 'warning', url);\n    warningPages.add(url);\n    pageHasWarning = true;\n  }\n  \n  // Low content rate\n  if (checks.low_content_rate) {\n    trackIssue('Low Text-to-Code Ratio', 'warning', url);\n    warningPages.add(url);\n    pageHasWarning = true;\n  }\n  \n  // Render blocking resources\n  if (checks.has_render_blocking_resources) {\n    trackIssue('Render Blocking Resources', 'warning', url);\n    warningPages.add(url);\n    pageHasWarning = true;\n  }\n  \n  // Duplicate meta tags\n  if (checks.duplicate_meta_tags) {\n    trackIssue('Duplicate Meta Tags', 'warning', url);\n    warningPages.add(url);\n    pageHasWarning = true;\n  }\n  \n  // ========================================\n  // D. AGGREGATE PERFORMANCE DATA\n  // ========================================\n  \n  // Load time distribution\n  const loadTime = (pageTiming.time_to_interactive || pageTiming.duration_time || 0) / 1000;\n  loadTimes.push(loadTime);\n  loadTimeSum += loadTime;\n  \n  if (loadTime < 1) reportData.performance.loadTimeDistribution.under_1s++;\n  else if (loadTime < 2) reportData.performance.loadTimeDistribution['1_to_2s']++;\n  else if (loadTime < 3) reportData.performance.loadTimeDistribution['2_to_3s']++;\n  else if (loadTime < 4) reportData.performance.loadTimeDistribution['3_to_4s']++;\n  else reportData.performance.loadTimeDistribution.over_4s++;\n  \n  // Track slowest pages\n  reportData.performance.slowestPages.push({\n    url: url,\n    loadTime: loadTime.toFixed(2) + 's'\n  });\n  \n  // Core Web Vitals distribution\n  // LCP\n  if (lcp < 2500) reportData.performance.coreWebVitals.lcp.good++;\n  else if (lcp < 4000) reportData.performance.coreWebVitals.lcp.needsImprovement++;\n  else reportData.performance.coreWebVitals.lcp.poor++;\n  \n  // FID\n  if (fid < 100) reportData.performance.coreWebVitals.fid.good++;\n  else if (fid < 300) reportData.performance.coreWebVitals.fid.needsImprovement++;\n  else reportData.performance.coreWebVitals.fid.poor++;\n  \n  // CLS\n  if (cls < 0.1) reportData.performance.coreWebVitals.cls.good++;\n  else if (cls < 0.25) reportData.performance.coreWebVitals.cls.needsImprovement++;\n  else reportData.performance.coreWebVitals.cls.poor++;\n  \n  // ========================================\n  // E. AGGREGATE CONTENT/META DATA\n  // ========================================\n  \n  // Title stats\n  if (checks.no_title || !meta.title) {\n    reportData.content.meta.titles.missing++;\n  } else if (meta.title_length < 30) {\n    reportData.content.meta.titles.tooShort++;\n  } else if (meta.title_length > 60) {\n    reportData.content.meta.titles.tooLong++;\n  } else {\n    reportData.content.meta.titles.optimized++;\n  }\n  \n  // Description stats\n  if (checks.no_description || !meta.description) {\n    reportData.content.meta.descriptions.missing++;\n  } else if (meta.description_length < 100) {\n    reportData.content.meta.descriptions.tooShort++;\n  } else if (meta.description_length > 160) {\n    reportData.content.meta.descriptions.tooLong++;\n  } else {\n    reportData.content.meta.descriptions.optimized++;\n  }\n  \n  // H1 stats\n  if (checks.no_h1_tag) {\n    reportData.content.meta.h1s.missing++;\n  } else if (meta.htags?.h1?.length > 1) {\n    reportData.content.meta.h1s.multiple++;\n  } else {\n    reportData.content.meta.h1s.correct++;\n  }\n  \n  // ========================================\n  // F. AGGREGATE BY PAGE TYPE\n  // ========================================\n  const pageType = getPageType(url);\n  \n  if (!reportData.content.byPageType[pageType]) {\n    reportData.content.byPageType[pageType] = {\n      count: 0,\n      wordCountSum: 0,\n      scoreSum: 0,\n      avgWordCount: 0,\n      avgScore: 0,\n      criticalIssues: 0,\n      warningIssues: 0\n    };\n  }\n  \n  const typeData = reportData.content.byPageType[pageType];\n  typeData.count++;\n  typeData.wordCountSum += (content.plain_text_word_count || 0);\n  typeData.scoreSum += score;\n  \n  if (pageHasCritical) typeData.criticalIssues++;\n  if (pageHasWarning) typeData.warningIssues++;\n  \n  // ========================================\n  // G. AGGREGATE LINK STRUCTURE\n  // ========================================\n  const inboundLinks = meta.inbound_links_count || 0;\n  \n  if (inboundLinks === 0) {\n    reportData.links.distribution.orphan++;\n    reportData.links.orphanUrls.push(url);\n  } else if (inboundLinks <= 10) {\n    reportData.links.distribution.low++;\n  } else if (inboundLinks <= 50) {\n    reportData.links.distribution.good++;\n  } else {\n    reportData.links.distribution.high++;\n  }\n  \n  // Click depth\n  const depth = page.click_depth || 0;\n  if (depth <= 1) reportData.links.depth['0_1']++;\n  else if (depth <= 3) reportData.links.depth['2_3']++;\n  else if (depth <= 5) reportData.links.depth['4_5']++;\n  else reportData.links.depth['6_plus']++;\n  \n  // ========================================\n  // H. COUNT OPTIMIZED PAGES\n  // ========================================\n  if (!pageHasCritical && !pageHasWarning) {\n    reportData.summary.optimizedPagesCount++;\n  }\n}\n\n// --- STEP 5: POST-PROCESSING CALCULATIONS ---\n\n// Calculate averages\nif (reportData.summary.totalPages > 0) {\n  reportData.summary.avgHealthScore = (healthScoreSum / reportData.summary.totalPages).toFixed(1);\n  reportData.performance.avgLoadTime = (loadTimeSum / reportData.summary.totalPages).toFixed(2);\n  \n  // Calculate median load time\n  loadTimes.sort((a, b) => a - b);\n  const mid = Math.floor(loadTimes.length / 2);\n  reportData.performance.medianLoadTime = loadTimes.length % 2 === 0\n    ? ((loadTimes[mid - 1] + loadTimes[mid]) / 2).toFixed(2)\n    : loadTimes[mid].toFixed(2);\n}\n\n// Count unique pages with issues\nreportData.summary.criticalIssuesCount = criticalPages.size;\nreportData.summary.warningIssuesCount = warningPages.size;\n\n// Calculate percentages\nreportData.summary.percentages.critical = ((criticalPages.size / reportData.summary.totalPages) * 100).toFixed(0);\nreportData.summary.percentages.warning = ((warningPages.size / reportData.summary.totalPages) * 100).toFixed(0);\nreportData.summary.percentages.optimized = ((reportData.summary.optimizedPagesCount / reportData.summary.totalPages) * 100).toFixed(0);\nreportData.summary.percentages.cwvPass = ((cwvPassCount / reportData.summary.totalPages) * 100).toFixed(0);\n\n// Sort and limit slowest pages\nreportData.performance.slowestPages.sort((a, b) => parseFloat(b.loadTime) - parseFloat(a.loadTime));\nreportData.performance.slowestPages = reportData.performance.slowestPages.slice(0, 5);\n\n// Calculate page type averages\nfor (const type in reportData.content.byPageType) {\n  const data = reportData.content.byPageType[type];\n  data.avgWordCount = Math.round(data.wordCountSum / data.count);\n  data.avgScore = (data.scoreSum / data.count).toFixed(1);\n  delete data.wordCountSum; // Clean up\n  delete data.scoreSum;\n}\n\n// --- STEP 6: BUILD ACTION PLAN (PRIORITIZED ISSUES) ---\nconst allIssues = [\n  ...Object.values(reportData.issues.critical).map(i => ({ ...i, priority: 'Critical', impact: 'High' })),\n  ...Object.values(reportData.issues.warning).map(i => ({ ...i, priority: 'Warning', impact: 'Medium' }))\n];\n\nreportData.actionPlan = allIssues\n  .sort((a, b) => b.count - a.count)\n  .slice(0, 10) // Top 10 issues\n  .map(issue => ({\n    name: issue.name,\n    pageCount: issue.count,\n    priority: issue.priority,\n    impact: issue.impact,\n    sampleUrls: issue.urls.slice(0, 3), // Show 3 examples\n    estimatedEffort: issue.count < 50 ? 'Low' : issue.count < 200 ? 'Medium' : 'High'\n  }));\n\n// --- STEP 7: ADD METADATA ---\nreportData.metadata = {\n  generatedAt: new Date().toISOString(),\n  generatedDate: new Date().toLocaleDateString('en-US', { \n    year: 'numeric', \n    month: 'long', \n    day: 'numeric' \n  }),\n  crawlStatus: 'completed',\n  version: '1.0'\n};\n\n// --- STEP 8: RETURN THE FINAL REPORT ---\nreturn [{ json: reportData }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        144,
+        608
+      ],
+      "id": "491b6496-ab46-4709-adf6-aa690c4e674d",
+      "name": "Analyse All Pages"
+    },
+    {
+      "parameters": {
+        "jsCode": "// =================================================================\n// COMPREHENSIVE SEO AUDIT REPORT GENERATOR\n// Dynamically generates pages based on available data\n// =================================================================\n\nconst data = $input.first().json;\n\n// --- HELPER FUNCTIONS ---\n\nfunction formatNumber(num) {\n  return num.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n}\n\nfunction generatePieChart(segments, size = 180) {\n  const total = segments.reduce((sum, s) => sum + s.value, 0);\n  if (total === 0) return '<svg></svg>';\n  \n  let currentAngle = -90;\n  const slices = segments.map(segment => {\n    const percentage = (segment.value / total) * 100;\n    const angle = (percentage / 100) * 360;\n    const startAngle = currentAngle;\n    const endAngle = currentAngle + angle;\n    \n    const startRad = (startAngle * Math.PI) / 180;\n    const endRad = (endAngle * Math.PI) / 180;\n    \n    const x1 = size/2 + (size/2) * Math.cos(startRad);\n    const y1 = size/2 + (size/2) * Math.sin(startRad);\n    const x2 = size/2 + (size/2) * Math.cos(endRad);\n    const y2 = size/2 + (size/2) * Math.sin(endRad);\n    \n    const largeArc = angle > 180 ? 1 : 0;\n    const path = `M ${size/2} ${size/2} L ${x1} ${y1} A ${size/2} ${size/2} 0 ${largeArc} 1 ${x2} ${y2} Z`;\n    \n    currentAngle += angle;\n    \n    return `<path d=\"${path}\" fill=\"${segment.color}\" stroke=\"white\" stroke-width=\"2\"/>`;\n  }).join('');\n  \n  return `<svg width=\"${size}\" height=\"${size}\" viewBox=\"0 0 ${size} ${size}\">${slices}</svg>`;\n}\n\nfunction progressBar(label, value, total, color) {\n  const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;\n  return `\n    <div style=\"margin: 15px 0;\">\n      <div style=\"display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; color: #475569;\">\n        <span>${label}</span>\n        <span style=\"font-weight: 600;\">${formatNumber(value)} pages (${percentage}%)</span>\n      </div>\n      <div style=\"background: #e5e7eb; border-radius: 4px; height: 24px; overflow: hidden;\">\n        <div style=\"width: ${percentage}%; height: 100%; background: ${color}; display: flex; align-items: center; padding-left: 10px; color: white; font-size: 11px; font-weight: 600;\">\n          ${percentage}%\n        </div>\n      </div>\n    </div>\n  `;\n}\n\n// --- COLLECT ALL PAGES TO GENERATE ---\nconst pages = [];\nlet pageNumber = 1;\n\n// =================================================================\n// SHARED STYLES\n// =================================================================\nconst styles = `\n  <style>\n    * { margin: 0; padding: 0; box-sizing: border-box; }\n    body {\n      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\n      line-height: 1.6;\n      color: #1f2937;\n      background: #ffffff;\n    }\n    .page {\n      width: 210mm;\n      min-height: 297mm;\n      padding: 25mm 20mm;\n      margin: 0 auto;\n      background: white;\n      position: relative;\n      page-break-after: always;\n    }\n    @media print {\n      .page { margin: 0; page-break-after: always; }\n      body { background: white; }\n    }\n    \n    /* Typography */\n    h1 {\n      font-size: 28px;\n      color: #111827;\n      margin-bottom: 8px;\n      font-weight: 700;\n      border-bottom: 2px solid #1e40af;\n      padding-bottom: 10px;\n    }\n    h2 {\n      font-size: 22px;\n      color: #1f2937;\n      margin: 30px 0 20px;\n      font-weight: 600;\n      padding-bottom: 8px;\n      border-bottom: 1px solid #e5e7eb;\n    }\n    h3 {\n      font-size: 14px;\n      color: #374151;\n      margin: 25px 0 12px;\n      font-weight: 600;\n      text-transform: uppercase;\n      letter-spacing: 0.5px;\n    }\n    h4 {\n      font-size: 14px;\n      color: #4b5563;\n      margin: 15px 0 10px;\n      font-weight: 600;\n    }\n    p { margin: 10px 0; color: #4b5563; font-size: 14px; }\n    \n    /* Cover Page */\n    .cover-page { display: flex; flex-direction: column; justify-content: space-between; min-height: 247mm; }\n    .cover-header { border-bottom: 3px solid #1e40af; padding-bottom: 30px; }\n    .cover-title { font-size: 48px; font-weight: 700; color: #111827; margin-bottom: 15px; letter-spacing: -0.5px; }\n    .cover-subtitle { font-size: 20px; color: #6b7280; font-weight: 400; }\n    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 40px; }\n    .stat-box { border: 2px solid #e5e7eb; border-radius: 8px; padding: 25px; background: #f9fafb; }\n    .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #6b7280; margin-bottom: 8px; font-weight: 600; }\n    .stat-value { font-size: 36px; font-weight: 700; color: #111827; line-height: 1; }\n    .stat-value.success { color: #059669; }\n    .stat-value.warning { color: #d97706; }\n    .stat-value.critical { color: #dc2626; }\n    \n    /* Stat Cards */\n    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 25px 0; }\n    .stat-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 20px; text-align: center; }\n    .stat-card-value { font-size: 32px; font-weight: 700; color: #1e40af; margin-bottom: 5px; line-height: 1; }\n    .stat-card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; font-weight: 600; }\n    \n    /* Tables */\n    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; border: 1px solid #e5e7eb; }\n    th { background: #f3f4f6; color: #374151; padding: 12px; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; border-bottom: 2px solid #d1d5db; }\n    td { padding: 12px; border-bottom: 1px solid #e5e7eb; color: #374151; }\n    tr:last-child td { border-bottom: none; }\n    tr:hover { background: #f9fafb; }\n    \n    /* Charts */\n    .chart-section { display: flex; align-items: center; justify-content: center; gap: 40px; margin: 30px 0; padding: 25px; background: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb; }\n    .legend { display: flex; flex-direction: column; gap: 12px; }\n    .legend-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #374151; }\n    .legend-color { width: 20px; height: 20px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.1); }\n    .legend-text { font-weight: 500; }\n    .legend-value { color: #6b7280; margin-left: auto; }\n    \n    /* Alerts */\n    .alert { padding: 16px 20px; border-radius: 6px; margin: 20px 0; border-left: 4px solid; font-size: 14px; }\n    .alert-success { background: #f0fdf4; border-color: #16a34a; color: #15803d; }\n    .alert-warning { background: #fffbeb; border-color: #f59e0b; color: #92400e; }\n    .alert-critical { background: #fef2f2; border-color: #dc2626; color: #991b1b; }\n    .alert-info { background: #eff6ff; border-color: #3b82f6; color: #1e40af; }\n    \n    /* Two Column */\n    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }\n    .col-section { background: #f9fafb; padding: 20px; border-radius: 6px; border: 1px solid #e5e7eb; }\n    \n    /* URL Lists */\n    .url-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 15px; margin: 15px 0; }\n    .url-box ul { list-style: none; margin: 0; padding: 0; }\n    .url-box li { margin: 8px 0; font-size: 12px; color: #4b5563; word-break: break-all; padding: 8px; background: white; border-radius: 4px; border: 1px solid #e5e7eb; }\n    .url-box code { font-family: 'Monaco', 'Courier New', monospace; font-size: 11px; color: #1e40af; }\n    \n    /* Bar Charts */\n    .bar-chart { margin: 20px 0; }\n    .bar-row { margin: 12px 0; }\n    .bar-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 12px; color: #4b5563; font-weight: 500; }\n    .bar-track { background: #e5e7eb; border-radius: 4px; height: 22px; overflow: hidden; }\n    .bar-fill { height: 100%; display: flex; align-items: center; padding-left: 8px; color: white; font-size: 11px; font-weight: 600; background: #1e40af; }\n    \n    /* Page Number */\n    .page-number { position: absolute; bottom: 15mm; right: 20mm; font-size: 11px; color: #9ca3af; }\n    .page-header { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid #e5e7eb; }\n    \n    /* Detail Sections */\n    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0; }\n    .detail-item { display: flex; justify-content: space-between; padding: 12px 15px; background: #f9fafb; border-radius: 4px; border: 1px solid #e5e7eb; font-size: 13px; }\n    .detail-label { color: #6b7280; font-weight: 500; }\n    .detail-value { color: #111827; font-weight: 600; }\n    \n    /* Section Divider */\n    .section-divider { height: 1px; background: linear-gradient(to right, transparent, #e5e7eb, transparent); margin: 30px 0; }\n    \n    /* Issue Badge */\n    .issue-badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 10px; font-weight: 600; text-transform: uppercase; }\n    .badge-critical { background: #fecaca; color: #991b1b; }\n    .badge-warning { background: #fef3c7; color: #92400e; }\n    .badge-good { background: #d1fae5; color: #065f46; }\n  </style>\n`;\n\n// =================================================================\n// PAGE 1: COVER PAGE\n// =================================================================\nconst pieChartData = [\n  { label: 'Optimized', value: data.summary.optimizedPagesCount, color: '#059669' },\n  { label: 'Warning', value: data.summary.warningIssuesCount, color: '#f59e0b' },\n  { label: 'Critical', value: data.summary.criticalIssuesCount, color: '#dc2626' }\n];\n\npages.push(`\n<div class=\"page cover-page\">\n  <div>\n    <div class=\"cover-header\">\n      <div class=\"cover-title\">SEO Technical Audit</div>\n      <div class=\"cover-subtitle\">Comprehensive Website Analysis Report</div>\n    </div>\n    \n    <div style=\"margin: 60px 0;\">\n      <h3 style=\"color: #6b7280; margin-bottom: 20px;\">Executive Summary</h3>\n      \n      <div class=\"stat-row\">\n        <div class=\"stat-box\">\n          <div class=\"stat-label\">Total Pages Analyzed</div>\n          <div class=\"stat-value\">${formatNumber(data.summary.totalPages)}</div>\n        </div>\n        <div class=\"stat-box\">\n          <div class=\"stat-label\">Overall Health Score</div>\n          <div class=\"stat-value\" style=\"color: #1e40af;\">${data.summary.avgHealthScore}<span style=\"font-size: 20px;\">/100</span></div>\n        </div>\n        <div class=\"stat-box\">\n          <div class=\"stat-label\">Core Web Vitals Pass Rate</div>\n          <div class=\"stat-value success\">${data.summary.percentages.cwvPass}%</div>\n        </div>\n      </div>\n      \n      <div class=\"stat-row\">\n        <div class=\"stat-box\">\n          <div class=\"stat-label\">Optimized Pages</div>\n          <div class=\"stat-value success\">${formatNumber(data.summary.optimizedPagesCount)}</div>\n          <div style=\"font-size: 12px; color: #6b7280; margin-top: 5px;\">${data.summary.percentages.optimized}% of total</div>\n        </div>\n        <div class=\"stat-box\">\n          <div class=\"stat-label\">Pages with Warnings</div>\n          <div class=\"stat-value warning\">${formatNumber(data.summary.warningIssuesCount)}</div>\n          <div style=\"font-size: 12px; color: #6b7280; margin-top: 5px;\">${data.summary.percentages.warning}% of total</div>\n        </div>\n        <div class=\"stat-box\">\n          <div class=\"stat-label\">Critical Issues</div>\n          <div class=\"stat-value critical\">${formatNumber(data.summary.criticalIssuesCount)}</div>\n          <div style=\"font-size: 12px; color: #6b7280; margin-top: 5px;\">${data.summary.percentages.critical}% of total</div>\n        </div>\n      </div>\n      \n      <div class=\"stat-row\" style=\"margin-top: 40px;\">\n        <div class=\"stat-box\">\n          <div class=\"stat-label\">Average Load Time</div>\n          <div class=\"stat-value\" style=\"font-size: 28px;\">${data.performance.avgLoadTime}<span style=\"font-size: 16px; color: #6b7280;\">s</span></div>\n        </div>\n        <div class=\"stat-box\">\n          <div class=\"stat-label\">Median Load Time</div>\n          <div class=\"stat-value\" style=\"font-size: 28px;\">${data.performance.medianLoadTime}<span style=\"font-size: 16px; color: #6b7280;\">s</span></div>\n        </div>\n        <div class=\"stat-box\">\n          <div class=\"stat-label\">Pages Under 1 Second</div>\n          <div class=\"stat-value\" style=\"font-size: 28px;\">${formatNumber(data.performance.loadTimeDistribution.under_1s)}</div>\n        </div>\n      </div>\n    </div>\n  </div>\n  \n  <div style=\"border-top: 1px solid #e5e7eb; padding-top: 20px; color: #6b7280; font-size: 13px;\">\n    <div style=\"font-weight: 600; color: #374151; margin-bottom: 5px;\">Report Information</div>\n    <div style=\"display: flex; justify-content: space-between; margin-top: 10px;\">\n      <span>Generated: ${data.metadata.generatedDate}</span>\n      <span>Version: ${data.metadata.version}</span>\n      <span>Status: ${data.metadata.crawlStatus}</span>\n    </div>\n  </div>\n</div>\n`);\n\n// =================================================================\n// PAGE 2-6: SUMMARY PAGES (keeping your existing structure)\n// =================================================================\n\n// ... [Your existing summary pages 2-6 code here] ...\n\n// =================================================================\n// DYNAMIC PAGES: DETAILED ISSUE BREAKDOWNS\n// =================================================================\n\n// Generate a page for EACH issue type with ALL affected URLs\nconst criticalIssues = Object.values(data.issues.critical);\nconst warningIssues = Object.values(data.issues.warning);\nconst allIssues = [...criticalIssues, ...warningIssues];\n\nallIssues.forEach((issue, index) => {\n  const isPriority = issue.priority === 'critical';\n  const urlsPerPage = 30; // Show 30 URLs per page\n  const totalPages = Math.ceil(issue.urls.length / urlsPerPage);\n  \n  for (let pageNum = 0; pageNum < totalPages; pageNum++) {\n    const startIdx = pageNum * urlsPerPage;\n    const endIdx = Math.min(startIdx + urlsPerPage, issue.urls.length);\n    const pageUrls = issue.urls.slice(startIdx, endIdx);\n    \n    pageNumber++;\n    pages.push(`\n      <div class=\"page\">\n        <div class=\"page-header\">\n          <h1>${issue.name}</h1>\n          <p style=\"color: #6b7280;\">\n            ${totalPages > 1 ? `Part ${pageNum + 1} of ${totalPages} - ` : ''}\n            Showing ${startIdx + 1}-${endIdx} of ${issue.urls.length} affected pages\n          </p>\n        </div>\n        \n        ${pageNum === 0 ? `\n          <div class=\"alert ${isPriority ? 'alert-critical' : 'alert-warning'}\">\n            <strong>${isPriority ? '🔴' : '⚠️'} ${issue.priority.charAt(0).toUpperCase() + issue.priority.slice(1)} Priority Issue</strong><br>\n            This issue affects ${formatNumber(issue.urls.length)} page${issue.urls.length > 1 ? 's' : ''} on your site.\n          </div>\n          \n          <h2>What This Means</h2>\n          <p style=\"margin-bottom: 20px;\">\n            ${getIssueDescription(issue.name)}\n          </p>\n          \n          <h3>Impact</h3>\n          <div class=\"detail-grid\" style=\"grid-template-columns: 1fr;\">\n            <div class=\"detail-item\">\n              <span class=\"detail-label\">SEO Impact</span>\n              <span class=\"detail-value\" style=\"color: ${isPriority ? '#dc2626' : '#f59e0b'};\">${isPriority ? 'High' : 'Medium'}</span>\n            </div>\n            <div class=\"detail-item\">\n              <span class=\"detail-label\">Estimated Fix Time</span>\n              <span class=\"detail-value\">${getFixTime(issue.name, issue.urls.length)}</span>\n            </div>\n            <div class=\"detail-item\">\n              <span class=\"detail-label\">Difficulty</span>\n              <span class=\"detail-value\">${getFixDifficulty(issue.name)}</span>\n            </div>\n          </div>\n          \n          <h3>How to Fix</h3>\n          <div style=\"background: #eff6ff; padding: 15px; border-radius: 6px; border-left: 4px solid #3b82f6; margin-bottom: 20px;\">\n            ${getFixInstructions(issue.name)}\n          </div>\n        ` : ''}\n        \n        <h3>${pageNum === 0 ? 'All ' : ''}Affected URLs</h3>\n        <div class=\"url-box\">\n          <ul>\n            ${pageUrls.map((url, idx) => `\n              <li>\n                <span style=\"color: #9ca3af; margin-right: 8px;\">${startIdx + idx + 1}.</span>\n                <code>${url}</code>\n              </li>\n            `).join('')}\n          </ul>\n        </div>\n        \n        <div class=\"page-number\">Page ${pageNumber}</div>\n      </div>\n    `);\n  }\n});\n\n// =================================================================\n// DYNAMIC PAGES: PAGE TYPE ANALYSIS\n// =================================================================\n\nObject.entries(data.content.byPageType).forEach(([type, stats]) => {\n  pageNumber++;\n  \n  pages.push(`\n    <div class=\"page\">\n      <div class=\"page-header\">\n        <h1>${type.charAt(0).toUpperCase() + type.slice(1)} Pages Analysis</h1>\n        <p style=\"color: #6b7280;\">${formatNumber(stats.count)} pages of this type found</p>\n      </div>\n      \n      <div class=\"stat-grid\">\n        <div class=\"stat-card\">\n          <div class=\"stat-card-value\">${formatNumber(stats.count)}</div>\n          <div class=\"stat-card-label\">Total Pages</div>\n        </div>\n        <div class=\"stat-card\">\n          <div class=\"stat-card-value\" style=\"color: ${stats.avgScore >= 90 ? '#059669' : stats.avgScore >= 70 ? '#f59e0b' : '#dc2626'};\">\n            ${stats.avgScore}\n          </div>\n          <div class=\"stat-card-label\">Avg Health Score</div>\n        </div>\n        <div class=\"stat-card\">\n          <div class=\"stat-card-value\">${formatNumber(stats.avgWordCount)}</div>\n          <div class=\"stat-card-label\">Avg Word Count</div>\n        </div>\n        <div class=\"stat-card\">\n          <div class=\"stat-card-value\" style=\"color: ${stats.criticalIssues > 0 ? '#dc2626' : '#059669'};\">\n            ${formatNumber(stats.criticalIssues)}\n          </div>\n          <div class=\"stat-card-label\">Critical Issues</div>\n        </div>\n      </div>\n      \n      ${stats.criticalIssues > 0 ? `\n        <div class=\"alert alert-critical\">\n          <strong>⚠️ Attention Required:</strong> ${stats.criticalIssues} page${stats.criticalIssues > 1 ? 's' : ''} of this type have critical issues.\n        </div>\n      ` : stats.warningIssues > 0 ? `\n        <div class=\"alert alert-warning\">\n          <strong>⚠️ Minor Issues:</strong> ${stats.warningIssues} page${stats.warningIssues > 1 ? 's' : ''} of this type have warnings.\n        </div>\n      ` : `\n        <div class=\"alert alert-success\">\n          <strong>✓ All Good:</strong> No issues detected on ${type} pages.\n        </div>\n      `}\n      \n      <h2>Performance Overview</h2>\n      \n      <div class=\"detail-grid\">\n        <div class=\"detail-item\">\n          <span class=\"detail-label\">Average Score</span>\n          <span class=\"detail-value\" style=\"color: ${stats.avgScore >= 90 ? '#059669' : stats.avgScore >= 70 ? '#f59e0b' : '#dc2626'};\">\n            ${stats.avgScore}/100\n          </span>\n        </div>\n        <div class=\"detail-item\">\n          <span class=\"detail-label\">Average Content Length</span>\n          <span class=\"detail-value\">${formatNumber(stats.avgWordCount)} words</span>\n        </div>\n        <div class=\"detail-item\">\n          <span class=\"detail-label\">Pages with Issues</span>\n          <span class=\"detail-value\">${formatNumber(stats.criticalIssues + stats.warningIssues)}</span>\n        </div>\n        <div class=\"detail-item\">\n          <span class=\"detail-label\">Optimization Rate</span>\n          <span class=\"detail-value\">${(((stats.count - stats.criticalIssues - stats.warningIssues) / stats.count) * 100).toFixed(1)}%</span>\n        </div>\n      </div>\n      \n      <h2>Recommendations for ${type.charAt(0).toUpperCase() + type.slice(1)} Pages</h2>\n      \n      ${getPageTypeRecommendations(type, stats)}\n      \n      <div class=\"page-number\">Page ${pageNumber}</div>\n    </div>\n  `);\n});\n\n// =================================================================\n// DYNAMIC PAGES: ORPHAN PAGES FULL LIST\n// =================================================================\n\nif (data.links.orphanUrls.length > 0) {\n  const orphanUrlsPerPage = 40;\n  const totalOrphanPages = Math.ceil(data.links.orphanUrls.length / orphanUrlsPerPage);\n  \n  for (let pageNum = 0; pageNum < totalOrphanPages; pageNum++) {\n    const startIdx = pageNum * orphanUrlsPerPage;\n    const endIdx = Math.min(startIdx + orphanUrlsPerPage, data.links.orphanUrls.length);\n    const pageUrls = data.links.orphanUrls.slice(startIdx, endIdx);\n    \n    pageNumber++;\n    pages.push(`\n      <div class=\"page\">\n        <div class=\"page-header\">\n          <h1>Orphan Pages Report</h1>\n          <p style=\"color: #6b7280;\">\n            ${totalOrphanPages > 1 ? `Part ${pageNum + 1} of ${totalOrphanPages} - ` : ''}\n            Showing ${startIdx + 1}-${endIdx} of ${data.links.orphanUrls.length} orphan pages\n          </p>\n        </div>\n        \n        ${pageNum === 0 ? `\n          <div class=\"alert alert-warning\">\n            <strong>⚠️ ${formatNumber(data.links.orphanUrls.length)} Orphan Page${data.links.orphanUrls.length > 1 ? 's' : ''} Detected</strong><br>\n            These pages have zero internal links pointing to them. They may not be discovered by search engines.\n          </div>\n          \n          <h2>What Are Orphan Pages?</h2>\n          <p style=\"margin-bottom: 15px;\">\n            Orphan pages are pages on your website that have no internal links from other pages. This makes them:\n          </p>\n          <ul style=\"margin-left: 30px; margin-bottom: 20px; color: #4b5563;\">\n            <li>Difficult for search engines to discover and index</li>\n            <li>Harder for users to find through site navigation</li>\n            <li>Lower priority for search engine crawling</li>\n            <li>Potentially missed in your sitemap</li>\n          </ul>\n          \n          <h3>Recommended Actions</h3>\n          <div style=\"background: #eff6ff; padding: 15px; border-radius: 6px; border-left: 4px solid #3b82f6; margin-bottom: 20px;\">\n            <ol style=\"margin-left: 20px; color: #1e3a8a; line-height: 1.8;\">\n              <li>Add relevant internal links from related content</li>\n              <li>Include these pages in your main navigation if appropriate</li>\n              <li>Add them to category or tag pages</li>\n              <li>Create a comprehensive sitemap including these URLs</li>\n              <li>Consider if these pages should exist or be removed/redirected</li>\n            </ol>\n          </div>\n        ` : ''}\n        \n        <h3>${pageNum === 0 ? 'All ' : ''}Orphan Pages</h3>\n        <div class=\"url-box\">\n          <ul>\n            ${pageUrls.map((url, idx) => `\n              <li>\n                <span style=\"color: #9ca3af; margin-right: 8px;\">${startIdx + idx + 1}.</span>\n                <code>${url}</code>\n              </li>\n            `).join('')}\n          </ul>\n        </div>\n        \n        <div class=\"page-number\">Page ${pageNumber}</div>\n      </div>\n    `);\n  }\n}\n\n// =================================================================\n// HELPER FUNCTIONS FOR DYNAMIC CONTENT\n// =================================================================\n\nfunction getIssueDescription(issueName) {\n  const descriptions = {\n    'Missing Meta Description': 'Meta descriptions provide a summary of your page content in search results. Without them, search engines will generate their own snippets, which may not be optimal for click-through rates.',\n    'Missing Title Tag': 'Title tags are one of the most important on-page SEO elements. They appear as the clickable headline in search results and tell both users and search engines what the page is about.',\n    'Title Too Short (<30 chars)': 'Title tags shorter than 30 characters may not provide enough information to users and search engines. Optimal titles are 30-60 characters.',\n    'Title Too Long (>60 chars)': 'Title tags longer than 60 characters get truncated in search results, potentially hiding important information from users.',\n    'Description Too Short (<100 chars)': 'Meta descriptions shorter than 100 characters may not fully convey your page content. Optimal descriptions are 100-160 characters.',\n    'Missing H1 Tag': 'H1 tags are the main heading of your page and a critical SEO element. Every page should have exactly one H1 tag that describes the main topic.',\n    'Broken Page (4xx/5xx)': 'These pages return error codes and are inaccessible to users and search engines. This creates a poor user experience and wastes crawl budget.',\n    'Missing Image Alt Text': 'Alt text describes images for screen readers and appears when images fail to load. It also helps search engines understand image content.',\n    'Low Text-to-Code Ratio': 'Pages with too much code relative to text content may load slowly and provide poor user experience. They may also appear thin to search engines.',\n    'Render Blocking Resources': 'These resources delay page rendering, causing slow perceived load times and poor Core Web Vitals scores.',\n    'Duplicate Meta Tags': 'Multiple identical meta tags can confuse search engines and may indicate templating issues or errors.',\n    'Core Web Vitals Failing': 'Your page does not meet Google\\'s Core Web Vitals thresholds for loading, interactivity, or visual stability, which may negatively impact rankings.'\n  };\n  \n  return descriptions[issueName] || 'This issue may negatively impact your SEO performance and should be addressed.';\n}\n\nfunction getFixTime(issueName, count) {\n  const perPageTime = {\n    'Missing Meta Description': 2,\n    'Missing Title Tag': 2,\n    'Title Too Short (<30 chars)': 1,\n    'Title Too Long (>60 chars)': 1,\n    'Description Too Short (<100 chars)': 2,\n    'Missing H1 Tag': 3,\n    'Broken Page (4xx/5xx)': 15,\n    'Missing Image Alt Text': 5,\n    'Low Text-to-Code Ratio': 30,\n    'Render Blocking Resources': 20,\n    'Duplicate Meta Tags': 1,\n    'Core Web Vitals Failing': 45\n  };\n  \n  const timePerPage = perPageTime[issueName] || 5;\n  const totalMinutes = timePerPage * count;\n  const hours = Math.floor(totalMinutes / 60);\n  const minutes = totalMinutes % 60;\n  \n  if (hours > 0) {\n    return `~${hours}h ${minutes}m (${timePerPage} min/page)`;\n  }\n  return `~${minutes}m (${timePerPage} min/page)`;\n}\n\nfunction getFixDifficulty(issueName) {\n  const difficulties = {\n    'Missing Meta Description': 'Easy',\n    'Missing Title Tag': 'Easy',\n    'Title Too Short (<30 chars)': 'Easy',\n    'Title Too Long (>60 chars)': 'Easy',\n    'Description Too Short (<100 chars)': 'Easy',\n    'Missing H1 Tag': 'Easy',\n    'Broken Page (4xx/5xx)': 'Medium',\n    'Missing Image Alt Text': 'Easy',\n    'Low Text-to-Code Ratio': 'Hard',\n    'Render Blocking Resources': 'Medium',\n    'Duplicate Meta Tags': 'Easy',\n    'Core Web Vitals Failing': 'Hard'\n  };\n  \n  return difficulties[issueName] || 'Medium';\n}\n\nfunction getFixInstructions(issueName) {\n  const instructions = {\n    'Missing Meta Description': `\n      <ol style=\"margin-left: 20px; color: #1e3a8a; line-height: 1.8;\">\n        <li>Write unique, compelling 100-160 character descriptions for each page</li>\n        <li>Include target keywords naturally</li>\n        <li>Add a call-to-action when appropriate</li>\n        <li>Add the meta description tag to your page: <code>&lt;meta name=\"description\" content=\"Your description\"&gt;</code></li>\n      </ol>\n    `,\n    'Missing Title Tag': `\n      <ol style=\"margin-left: 20px; color: #1e3a8a; line-height: 1.8;\">\n        <li>Create unique, descriptive 30-60 character titles for each page</li>\n        <li>Include primary keywords near the beginning</li>\n        <li>Add your brand name if space allows</li>\n        <li>Add the title tag: <code>&lt;title&gt;Your Page Title&lt;/title&gt;</code></li>\n      </ol>\n    `,\n    'Broken Page (4xx/5xx)': `\n      <ol style=\"margin-left: 20px; color: #1e3a8a; line-height: 1.8;\">\n        <li>Identify why these pages are returning errors</li>\n        <li>For deleted pages: Set up 301 redirects to relevant content</li>\n        <li>For server errors: Fix the underlying technical issues</li>\n        <li>Update internal links to point to working pages</li>\n        <li>Remove broken links from your sitemap</li>\n      </ol>\n    `\n  };\n  \n  return instructions[issueName] || `\n    <ol style=\"margin-left: 20px; color: #1e3a8a; line-height: 1.8;\">\n      <li>Review each affected page individually</li>\n      <li>Follow SEO best practices for this issue type</li>\n      <li>Test changes before deploying to production</li>\n      <li>Monitor impact on rankings and traffic</li>\n    </ol>\n  `;\n}\n\nfunction getPageTypeRecommendations(type, stats) {\n  const recommendations = {\n    'blog': `\n      <div style=\"background: #f0fdf4; padding: 15px; border-radius: 6px; border-left: 4px solid #16a34a; margin: 15px 0;\">\n        <h4 style=\"color: #15803d; margin-bottom: 10px;\">Blog Posts Best Practices</h4>\n        <ul style=\"margin-left: 20px; color: #166534; line-height: 1.8;\">\n          <li>Target 1,500-2,000 words for comprehensive coverage</li>\n          <li>Use descriptive, keyword-rich titles</li>\n          <li>Include engaging meta descriptions with CTAs</li>\n          <li>Add relevant internal links to other posts</li>\n          <li>Use H2/H3 tags to structure content</li>\n          <li>Include images with descriptive alt text</li>\n        </ul>\n      </div>\n    `,\n    'product': `\n      <div style=\"background: #f0fdf4; padding: 15px; border-radius: 6px; border-left: 4px solid #16a34a; margin: 15px 0;\">\n        <h4 style=\"color: #15803d; margin-bottom: 10px;\">Product Pages Best Practices</h4>\n        <ul style=\"margin-left: 20px; color: #166534; line-height: 1.8;\">\n          <li>Write unique descriptions of 300+ words</li>\n          <li>Include detailed specifications and features</li>\n          <li>Add customer reviews and ratings</li>\n          <li>Use high-quality product images with alt text</li>\n          <li>Include related products for internal linking</li>\n          <li>Add schema markup for products</li>\n        </ul>\n      </div>\n    `,\n    'other': `\n      <div style=\"background: #f0fdf4; padding: 15px; border-radius: 6px; border-left: 4px solid #16a34a; margin: 15px 0;\">\n        <h4 style=\"color: #15803d; margin-bottom: 10px;\">General SEO Best Practices</h4>\n        <ul style=\"margin-left: 20px; color: #166534; line-height: 1.8;\">\n          <li>Ensure all pages have unique, descriptive titles</li>\n          <li>Write compelling meta descriptions</li>\n          <li>Use proper heading hierarchy (H1, H2, H3)</li>\n          <li>Add sufficient text content (300+ words minimum)</li>\n          <li>Include relevant internal links</li>\n          <li>Optimize images and page load speed</li>\n        </ul>\n      </div>\n    `\n  };\n  \n  return recommendations[type] || recommendations['other'];\n}\n\n// =================================================================\n// GENERATE FINAL HTML\n// =================================================================\n\nconst html = `\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>SEO Audit Report - ${data.metadata.generatedDate}</title>\n  ${styles}\n</head>\n<body>\n  ${pages.join('\\n')}\n</body>\n</html>\n`;\n\n// =================================================================\n// RETURN\n// =================================================================\nreturn [{ json: { html: html, totalPages: pageNumber } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        304,
+        608
+      ],
+      "id": "0f29b259-18ea-4232-a1f2-9e2a004e1e51",
+      "name": "Generate HTML Report"
+    },
+    {
+      "parameters": {
+        "content": "### Report Generation",
+        "height": 528,
+        "width": 880,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        304
+      ],
+      "typeVersion": 1,
+      "id": "66fc74a0-93ea-4f8a-88ba-225064d8fe1c",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Set Params",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Post Request Pages - DataForSEO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Request Pages - DataForSEO": {
+      "main": [
+        [
+          {
+            "node": "Set Pages Array",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML to PDF": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Params": {
+      "main": [
+        [
+          {
+            "node": "Crawler Request for DataForSEO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Pages Array": {
+      "main": [
+        [
+          {
+            "node": "Analyse All Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyse All Pages": {
+      "main": [
+        [
+          {
+            "node": "Generate HTML Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate HTML Report": {
+      "main": [
+        [
+          {
+            "node": "HTML to PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c1ad33ef-4299-4b37-b0fe-28364e670c35",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "819860cbee88763f9d9dc99ba74db59d8a54983a4abf9eaa332c81e36c644266"
+  },
+  "id": "Nw9z9DQ8R8uG6XgU",
+  "tags": []
+}
